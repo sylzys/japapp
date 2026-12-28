@@ -1,0 +1,3 @@
+window.KOTOBA_PAGES = "";
+// Supabase > Connect. Utiliser uniquement la clé publique sb_publishable_…
+window.KOTOBA_SYNC = { url: "", key: "" };

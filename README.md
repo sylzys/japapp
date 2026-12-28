@@ -1,19 +1,19 @@
-# Kotoba Nikki sur le Web
+# Kotoba Nikki
 
-Publier le contenu de ce dossier à la racine du site ou dans un sous-dossier. Aucune compilation nécessaire. Pour tester, lancer python -m http.server 8017 depuis ce dossier puis ouvrir http://localhost:8017/.
+## GitHub Pages
 
-Les scripts sont locaux. Les images des mangas se chargent au fil de la lecture. Publier ensemble index.html et les fichiers correspondants de assets/. Pour une nouvelle livraison, utiliser la nouvelle archive dans un dossier vide et reporter la configuration personnalisée.
+Dans Settings → Pages, choisir Deploy from a branch, main, / (root). Le site utilise des chemins relatifs. Aucune compilation nécessaire. Les images des mangas sont servies par Pages. Vérifier les droits de diffusion avant activation. Le site et ses fichiers peuvent être publics même si le dépôt est privé. La connexion à Supabase protège la progression, pas le contenu du site.
 
-## Images sur Supabase Storage, en option
+## Progression sur Supabase
 
-Pour des images destinées à être publiques, déposer le contenu de assets/pages/ à la racine du bucket public, sans renommer les fichiers. Renseigner config.js avec le préfixe commun des URL publiques, terminé par une barre oblique. Exemple à adapter à l’adresse fournie par Supabase.
+1. Créer un projet Supabase personnel. Dans SQL Editor, exécuter supabase.sql. La table kotoba_progress conserve une sauvegarde par utilisateur. Les politiques RLS limitent la lecture et les modifications au propriétaire.
+2. Dans Authentication → Users, créer un utilisateur avec adresse e-mail et mot de passe, confirmé. Pour un usage personnel, désactiver les inscriptions ouvertes. Aucun formulaire d’inscription dans l’application.
+3. Depuis Connect ou Settings → API Keys, copier la Project URL et la clé publique sb_publishable_… dans les champs url et key de config.js. URL sans barre finale. Ne jamais utiliser de clé secrète, service_role ou mot de passe dans le dépôt. Laisser KOTOBA_PAGES vide.
+4. Si tu as déjà travaillé hors ligne, exporter ta sauvegarde depuis les réglages de l’ancienne version puis l’importer dans les réglages du site avant la première connexion. Un changement de domaine ne transfère pas le stockage du navigateur.
+5. Ouvrir le nuage sur le premier appareil, se connecter, attendre « À jour ». La première connexion envoie la progression locale si le compte ne contient aucune sauvegarde. Sur le deuxième appareil, se connecter avec le même compte et choisir « Charger le cloud » si les versions diffèrent.
 
-    window.KOTOBA_PAGES = "https://PROJECT.supabase.co/storage/v1/object/public/kotoba-pages/";
+## Utilisation
 
-Vérifier une couverture et une page intérieure avant de retirer assets/pages/ du déploiement. Conserver les originaux. Une chaîne vide réactive les images locales. Aucun secret ni clé de service dans le dépôt. Vérifier les autorisations de diffusion du corpus avant de le publier. Pour un usage personnel, privilégier un hébergement à accès restreint.
+Le site conserve une copie locale sous kotoba-nikki-v1. La session Supabase reste dans l’onglet et survit à un rechargement. Se reconnecter en ouvrant un nouvel onglet. Utiliser uniquement des appareils personnels. La déconnexion ne supprime pas les données locales. La synchronisation comprend les notes, les préférences, les imports, les lectures et les révisions. Une sauvegarde remplace l’ensemble des données, sans fusion. Synchroniser avant de changer d’appareil et vérifier le statut. En cas de divergence, une copie de secours de la version remplacée est proposée au téléchargement.
 
-## Progression
-
-Les notes, préférences et révisions restent dans le stockage local du navigateur sous kotoba-nikki-v1. Le changement de domaine, de port ou de protocole crée un autre espace de stockage. Exporter la sauvegarde depuis l’ancienne version puis l’importer dans la nouvelle. Aucun compte, transfert de progression ou accès à une base Supabase n’est activé.
-
-Pour une lecture sans connexion, utiliser le fichier autonome Kotoba-Nikki-RWD.html livré séparément.
+En l’absence de configuration ou de réseau, le stockage local continue à fonctionner. Pour tester en local, lancer python -m http.server 8017 et ouvrir http://localhost:8017/.
