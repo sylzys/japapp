@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /kotoba_progress/{uid} {
+      function owner() {
+        return request.auth != null && request.auth.uid == uid
+          && request.auth.token.firebase.sign_in_provider == 'password';
+      }
+      allow get: if owner();
+      allow create, update: if owner()
+        && request.resource.data.keys().hasOnly(['snapshot', 'version'])
+        && request.resource.data.version == 1
+        && request.resource.data.snapshot is string
+        && request.resource.data.snapshot.size() > 0
+        && request.resource.data.snapshot.size() <= 1000000;
+    }
+  }
+}

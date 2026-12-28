@@ -1,19 +1,19 @@
-# Kotoba Nikki
+# Kotoba Nikki · GitHub Pages et Firebase
 
-## GitHub Pages
+GitHub Pages sert les fichiers à partir de main, / (root), sans compilation. Les images restent dans assets/pages. Firebase sert uniquement à la connexion et à la synchronisation de la progression. Le site et les contenus peuvent être publics même si le dépôt est privé. Vérifier les droits de diffusion avant activation.
 
-Dans Settings → Pages, choisir Deploy from a branch, main, / (root). Le site utilise des chemins relatifs. Aucune compilation nécessaire. Les images des mangas sont servies par Pages. Vérifier les droits de diffusion avant activation. Le site et ses fichiers peuvent être publics même si le dépôt est privé. La connexion à Supabase protège la progression, pas le contenu du site.
+## Configuration unique dans Firebase
 
-## Progression sur Supabase
+1. Dans le projet japapp-6e337, ouvrir Authentication → Sign-in method. Activer E-mail/Mot de passe. Dans Users, ajouter ton compte personnel.
+2. Dans Firestore Database, créer la base (default) en mode production si elle n’existe pas. Dans Rules, publier le contenu de firestore.rules. Si la base est partagée avec une autre application, intégrer uniquement le bloc kotoba_progress aux règles existantes et vérifier qu’aucune règle plus large ne donne accès à cette collection.
+3. La collection kotoba_progress est créée à la première sauvegarde. Chaque compte peut lire et écrire uniquement son propre document. Aucune clé de compte de service, aucun secret GitHub et aucun Firebase Hosting nécessaires.
 
-1. Créer un projet Supabase personnel. Dans SQL Editor, exécuter supabase.sql. La table kotoba_progress conserve une sauvegarde par utilisateur. Les politiques RLS limitent la lecture et les modifications au propriétaire.
-2. Dans Authentication → Users, créer un utilisateur avec adresse e-mail et mot de passe, confirmé. Pour un usage personnel, désactiver les inscriptions ouvertes. Aucun formulaire d’inscription dans l’application.
-3. Depuis Connect ou Settings → API Keys, copier la Project URL et la clé publique sb_publishable_… dans les champs url et key de config.js. URL sans barre finale. Ne jamais utiliser de clé secrète, service_role ou mot de passe dans le dépôt. Laisser KOTOBA_PAGES vide.
-4. Si tu as déjà travaillé hors ligne, exporter ta sauvegarde depuis les réglages de l’ancienne version puis l’importer dans les réglages du site avant la première connexion. Un changement de domaine ne transfère pas le stockage du navigateur.
-5. Ouvrir le nuage sur le premier appareil, se connecter, attendre « À jour ». La première connexion envoie la progression locale si le compte ne contient aucune sauvegarde. Sur le deuxième appareil, se connecter avec le même compte et choisir « Charger le cloud » si les versions diffèrent.
+## Première connexion
 
-## Utilisation
+Exporter la sauvegarde locale de l’ancienne version puis l’importer dans les réglages du site avant la première connexion. Ouvrir le nuage et coller la clé API Web depuis Paramètres du projet → Général → application Web → apiKey. Saisir l’e-mail et le mot de passe. Confirmer la première sauvegarde et attendre « À jour ». Sur un autre appareil, se connecter avec le même compte et choisir « Charger le cloud » si les versions diffèrent.
 
-Le site conserve une copie locale sous kotoba-nikki-v1. La session Supabase reste dans l’onglet et survit à un rechargement. Se reconnecter en ouvrant un nouvel onglet. Utiliser uniquement des appareils personnels. La déconnexion ne supprime pas les données locales. La synchronisation comprend les notes, les préférences, les imports, les lectures et les révisions. Une sauvegarde remplace l’ensemble des données, sans fusion. Synchroniser avant de changer d’appareil et vérifier le statut. En cas de divergence, une copie de secours de la version remplacée est proposée au téléchargement.
+## Stockage
 
-En l’absence de configuration ou de réseau, le stockage local continue à fonctionner. Pour tester en local, lancer python -m http.server 8017 et ouvrir http://localhost:8017/.
+La clé Web est mémorisée dans le stockage local du navigateur après connexion. Elle est accessible aux scripts de la même origine et dans les requêtes Firebase. Elle ne sert pas de contrôle d’accès. La session est limitée à l’onglet. Après déconnexion, utiliser « Oublier la clé » pour l’effacer. La copie locale de la progression reste accessible sur l’appareil. Utiliser uniquement des appareils personnels.
+
+Les notes, les préférences, les imports, les lectures et les révisions sont sauvegardés ensemble. Synchroniser avant de changer d’appareil. En cas de divergence, choisir la version à conserver. Une copie de secours est proposée avant remplacement. Au-delà de 1 000 000 octets par sauvegarde, l’app affiche une erreur et conserve la progression locale. Utiliser l’export dans les réglages pour conserver une copie indépendante.
